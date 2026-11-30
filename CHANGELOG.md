@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.16](https://github.com/alrayyes/forgejo-time-sync/compare/v1.4.15...v1.4.16) (2026-11-30)
+
+
+### Bug Fixes
+
+* **deps:** bump golang from `205c763` to `5f1b98f` ([#130](https://github.com/alrayyes/forgejo-time-sync/issues/130)) ([226ee58](https://github.com/alrayyes/forgejo-time-sync/commit/226ee58fe865a7a87bf69ae6165fd120885bb209))
+
 ## [1.4.15](https://github.com/alrayyes/forgejo-time-sync/compare/v1.4.14...v1.4.15) (2026-11-27)
 
 
