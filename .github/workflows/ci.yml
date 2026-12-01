@@ -186,6 +186,8 @@ jobs:
   # Works out whether a pull request touched what an audit reads. A skipped job reports
   # success, so branch protection can still require it; a `paths:` filter on the workflow
   # would leave it pending forever. A push to main always audits.
+  # That cuts both ways: the audits also run, and fail, when this job doesn't succeed, or the
+  # skip would let a broken run merge.
   changes:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -216,12 +218,17 @@ jobs:
   # What is already on main is the scan's to track, in advisory-scan.yml.
   govulncheck:
     needs: changes
-    if: ${{ !cancelled() && (needs.changes.result == 'failure' || needs.changes.outputs.go == 'true') }}
+    if: always() && (needs.changes.result != 'success' || needs.changes.outputs.go == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
     steps:
+      - name: changes didn't succeed
+        if: needs.changes.result != 'success'
+        run: |
+          echo "::error::the changes job didn't succeed, so nothing says this job isn't needed"
+          exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
@@ -235,12 +242,17 @@ jobs:
   # an install.
   bun-audit:
     needs: changes
-    if: ${{ !cancelled() && (needs.changes.result == 'failure' || needs.changes.outputs.bun == 'true') }}
+    if: always() && (needs.changes.result != 'success' || needs.changes.outputs.bun == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
     steps:
+      - name: changes didn't succeed
+        if: needs.changes.result != 'success'
+        run: |
+          echo "::error::the changes job didn't succeed, so nothing says this job isn't needed"
+          exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
