@@ -163,6 +163,14 @@ jobs:
         with:
           version: v2.14.0
 
+  # Dependabot bumps the copy of a pin it reads and leaves the rest, so Go and the
+  # linter can drift between the Dockerfile, lefthook.yml and these workflows.
+  image-pins:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: sh scripts/test-check-image-pins.sh && sh scripts/check-image-pins.sh
+
   docker:
     runs-on: ubuntu-latest
     steps:

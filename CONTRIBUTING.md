@@ -52,6 +52,12 @@ staged files, so a commit passes or fails on its own content. `pre-push` runs
 the whole-tree checks (`golangci-lint run`, tests, `docker build`) in
 check mode, so a red pipeline should never be a surprise.
 
+One tool pinned in several files has to agree with itself: Go in the
+`Dockerfile`, `lefthook.yml` and the workflows, and golangci-lint in the hooks
+and the action. Dependabot reads only some of them, so
+`scripts/check-image-pins.sh` fails `pre-push` and CI's `image-pins` job when
+they disagree. Bump the rest by hand when it does.
+
 The audits are not in the hooks: a hook can't compare a branch with its base,
 so it would fail on advisories already on `main` and push people to bypass it.
 CI owns them. Its `govulncheck` and `bun-audit` jobs fail a pull request only
