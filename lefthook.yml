@@ -101,6 +101,11 @@ pre-push:
         golang:1.27.4-bookworm go mod edit -fmt go.mod
         && git diff --exit-code go.mod
 
+    # One image at one version in every file that pins it, which Dependabot
+    # can't promise: it reads the Dockerfile, not this file or the workflows.
+    - name: image pins
+      run: sh scripts/test-check-image-pins.sh && sh scripts/check-image-pins.sh
+
     - name: prettier
       run: bun run format:check
 
