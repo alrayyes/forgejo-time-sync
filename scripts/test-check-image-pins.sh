@@ -52,6 +52,19 @@ case_ "golangci-lint-action on the hook's image" pass "FROM golang:1.27.4-bookwo
           version: v2.15.0"
 case_ "a host and port is not an image" pass "FROM golang:1.27.4-bookworm@$a" "      url: localhost:8080 and 127.0.0.1:1314"
 
+# Agent worktrees and other tools' trees hold older copies of the files. They are not this
+# repository's pins.
+mkdir -p "$work/wt/.claude/worktrees/old" "$work/wt/node_modules/pkg" "$work/wt/web/node_modules/pkg"
+printf 'FROM golang:1.27.4-bookworm@%s\n' "$a" >"$work/wt/Dockerfile"
+printf 'FROM golang:1.20.1-bookworm@%s\n' "$b" >"$work/wt/.claude/worktrees/old/Dockerfile"
+printf 'FROM golang:1.20.1-bookworm@%s\n' "$b" >"$work/wt/web/node_modules/pkg/Dockerfile"
+if sh "$here/check-image-pins.sh" "$work/wt" >/dev/null 2>&1; then
+	echo "ok   .claude worktrees and nested node_modules are ignored"
+else
+	echo "FAIL .claude worktrees and nested node_modules are ignored"
+	fail=1
+fi
+
 # The repository's own files.
 if sh "$here/check-image-pins.sh" >/dev/null 2>&1; then
 	echo "ok   the repository's own pins agree"

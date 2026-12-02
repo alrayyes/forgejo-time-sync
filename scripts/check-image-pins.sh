@@ -23,7 +23,7 @@ cd "${1:-$(dirname "$0")/..}"
 
 files=$(
 	{
-		find . \( -path ./.git -o -path ./node_modules -o -path ./vendor -o -path ./openspec \) -prune -o \
+		find . \( -name .git -o -name node_modules -o -name vendor -o -path ./openspec -o -path ./.claude \) -prune -o \
 			\( -name 'Dockerfile*' -o -name 'compose*.y*ml' -o -name 'docker-compose*.y*ml' \) -type f -print
 		find .github/workflows .forgejo/workflows -type f \( -name '*.yml' -o -name '*.yaml' \) 2>/dev/null || true
 		if [ -f lefthook.yml ]; then echo lefthook.yml; fi
