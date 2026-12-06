@@ -40,9 +40,9 @@ pre-commit:
         golang:1.27.4-bookworm go mod edit -fmt go.mod
       stage_fixed: true
 
-    - name: prettier
+    - name: biome
       glob: "*.{md,yml,yaml}"
-      run: bunx prettier --write {staged_files}
+      run: bunx biome format --write {staged_files}
       stage_fixed: true
 
     - name: markdownlint
@@ -106,7 +106,7 @@ pre-push:
     - name: image pins
       run: sh scripts/test-check-image-pins.sh && sh scripts/check-image-pins.sh
 
-    - name: prettier
+    - name: biome
       run: bun run format:check
 
     - name: markdownlint

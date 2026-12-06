@@ -5,7 +5,7 @@
 - Go 1.27+
 - Docker, for the container/integration test layer (`testcontainers-go`)
   and for building the image
-- [Bun](https://bun.sh) 1.3.14, for the documentation tooling (Prettier,
+- [Bun](https://bun.sh) 1.3.14, for the documentation tooling (Biome,
   markdownlint, commitlint) — nothing here is a JavaScript project
 
 ```sh
@@ -42,7 +42,7 @@ golangci-lint run ./...
 golangci-lint fmt ./...   # gofumpt + goimports
 docker run --rm -i hadolint/hadolint:v2.15.1@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d < Dockerfile
 docker build .             # hadolint reads the Dockerfile as text, this proves it builds
-bun run format:check      # prettier, markdown and yaml
+bun run format:check      # biome, markdown and yaml
 bun run lint:md           # markdownlint
 ```
 
