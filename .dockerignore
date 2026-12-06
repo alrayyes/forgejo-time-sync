@@ -29,8 +29,6 @@ Dockerfile
 .hadolint.yaml
 .markdownlint-cli2.yaml
 .commitlintrc.json
-.prettierrc.json
-.prettierignore
 lefthook.yml
 bun.lock
 package.json
