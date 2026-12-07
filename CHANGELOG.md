@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.18](https://github.com/alrayyes/forgejo-time-sync/compare/v1.4.17...v1.4.18) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** bump go.yaml.in/yaml/v3 ([#142](https://github.com/alrayyes/forgejo-time-sync/issues/142)) ([dbe4b69](https://github.com/alrayyes/forgejo-time-sync/commit/dbe4b69692b4958157d5b9172e67ea5a26562b06))
+
 ## [1.4.17](https://github.com/alrayyes/forgejo-time-sync/compare/v1.4.16...v1.4.17) (2026-12-07)
 
 
