@@ -15,10 +15,10 @@
     "smol-toml": "1.9.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
-    "@commitlint/cli": "21.2.4",
-    "@commitlint/config-conventional": "21.2.4",
-    "@fission-ai/openspec": "2.2.0",
+    "@biomejs/biome": "2.6.10",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@fission-ai/openspec": "2.3.0",
     "lefthook": "2.2.4",
     "markdownlint-cli2": "0.24.2",
     "sort-package-json": "4.1.0"
