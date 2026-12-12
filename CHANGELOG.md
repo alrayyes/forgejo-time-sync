@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.20](https://github.com/alrayyes/forgejo-time-sync/compare/v1.4.19...v1.4.20) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** bump github.com/go-openapi/swag/yamlutils ([#148](https://github.com/alrayyes/forgejo-time-sync/issues/148)) ([5a208e0](https://github.com/alrayyes/forgejo-time-sync/commit/5a208e07476f8203638a211dec3dfb222e5f52ce))
+
 ## [1.4.19](https://github.com/alrayyes/forgejo-time-sync/compare/v1.4.18...v1.4.19) (2026-12-12)
 
 
