@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.19](https://github.com/alrayyes/forgejo-time-sync/compare/v1.4.18...v1.4.19) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** bump github.com/klauspost/compress from 1.18.7 to 1.20.2 ([#146](https://github.com/alrayyes/forgejo-time-sync/issues/146)) ([674fb53](https://github.com/alrayyes/forgejo-time-sync/commit/674fb532b6a50ea4b8d7cd1aa8bb71103532fd7f))
+
 ## [1.4.18](https://github.com/alrayyes/forgejo-time-sync/compare/v1.4.17...v1.4.18) (2026-12-07)
 
 
