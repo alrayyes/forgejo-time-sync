@@ -184,7 +184,8 @@ needed yet.
 Every green run on `main` publishes its results:
 
 - [Test results (JUnit XML)](https://apis.ryankes.eu/forgejo-time-sync/reports/tests/junit.xml)
-- [Coverage (HTML)](https://apis.ryankes.eu/forgejo-time-sync/reports/coverage/)
+- [Coverage (HTML)](https://apis.ryankes.eu/forgejo-time-sync/reports/coverage/),
+  built by `ReportGenerator`: a summary and a sortable table
 - [Coverage (Cobertura XML)](https://apis.ryankes.eu/forgejo-time-sync/reports/coverage/coverage.xml)
 
 The [index](https://apis.ryankes.eu/forgejo-time-sync/reports/) lists them
