@@ -26,12 +26,23 @@ jobs:
           go tool cover -func=coverage.out | tail -1 >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
       - name: Build the coverage reports
-        # Cobertura XML for tools that read it, and the HTML view for a
-        # person. Runs on pull requests too, so a broken conversion fails
-        # before the merge.
+        # Cobertura XML for tools that read it. Runs on pull requests too,
+        # so a broken conversion fails before the merge.
+        run: go tool gocover-cobertura < coverage.out > coverage.xml
+      # The stock Go cover page opens on one file with no total, a legend
+      # over its first line and no viewport tag. ReportGenerator builds a
+      # summary and a sortable table from the Cobertura file. It reads the
+      # source files, so it runs here, where the checkout is.
+      - name: Build the coverage page
+        uses: danielpalme/ReportGenerator-GitHub-Action@fd404d06b34ea07a99ad9bf691bfc0b2cb9fcdb4 # 5.6.3
+        with:
+          reports: coverage.xml
+          targetdir: coverage-page
+          reporttypes: Html_Light
+      - name: Check the coverage page
         run: |
-          go tool gocover-cobertura < coverage.out > coverage.xml
-          go tool cover -html=coverage.out -o coverage.html
+          grep -q 'viewport' coverage-page/index.html
+          grep -qi 'line coverage' coverage-page/index.html
       - name: Keep the reports for pages
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -40,7 +51,7 @@ jobs:
             junit.xml
             coverage.out
             coverage.xml
-            coverage.html
+            coverage-page
           if-no-files-found: error
           retention-days: 1
       # Dependabot-triggered runs pull secrets from GitHub's separate
@@ -83,7 +94,7 @@ jobs:
         run: |
           mkdir -p site/reports/tests site/reports/coverage
           cp _go-reports/junit.xml site/reports/tests/junit.xml
-          cp _go-reports/coverage.html site/reports/coverage/index.html
+          cp -r _go-reports/coverage-page/. site/reports/coverage/
           cp _go-reports/coverage.xml _go-reports/coverage.out site/reports/coverage/
           cat > site/reports/index.html <<HTML
           <!doctype html>
@@ -170,6 +181,13 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: sh scripts/test-check-image-pins.sh && sh scripts/check-image-pins.sh
+
+  coverage-report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check the coverage page is ReportGenerator's
+        run: sh scripts/test-coverage-report.sh && shellcheck scripts/test-coverage-report.sh
 
   docker:
     runs-on: ubuntu-latest

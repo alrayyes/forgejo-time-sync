@@ -106,6 +106,9 @@ pre-push:
     - name: image pins
       run: sh scripts/test-check-image-pins.sh && sh scripts/check-image-pins.sh
 
+    - name: coverage report
+      run: sh scripts/test-coverage-report.sh
+
     - name: biome
       run: bun run format:check
 
