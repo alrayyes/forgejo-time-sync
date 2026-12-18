@@ -227,6 +227,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # Full history: the diff against the PR base needs the merge base.
           fetch-depth: 0
       - id: groups
         env:
