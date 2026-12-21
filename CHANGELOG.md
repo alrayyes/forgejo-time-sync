@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.21](https://github.com/alrayyes/forgejo-time-sync/compare/v1.4.20...v1.4.21) (2026-12-21)
+
+
+### Bug Fixes
+
+* **deps:** bump github.com/boumenot/gocover-cobertura ([#157](https://github.com/alrayyes/forgejo-time-sync/issues/157)) ([e79971f](https://github.com/alrayyes/forgejo-time-sync/commit/e79971f02340eb0737db2de26e500398e6e6e7d6))
+
 ## [1.4.20](https://github.com/alrayyes/forgejo-time-sync/compare/v1.4.19...v1.4.20) (2026-12-12)
 
 
