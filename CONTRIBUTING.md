@@ -87,6 +87,23 @@ commands (`.claude/commands/opsx/`); anyone else drives it with the
 `openspec` CLI directly (`bunx @fission-ai/openspec@1.11.0 ...`, or
 `bunx openspec ...` once installed as a devDependency).
 
+## Dead code
+
+[`deadcode`](https://pkg.go.dev/golang.org/x/tools/cmd/deadcode) reports
+functions no `main` can reach, including exported ones. Tests don't count as
+callers. It's pinned as a tool in `go.mod` and is report-only: CI runs
+`scripts/deadcode-report`, which prints what's new and passes either way. It
+runs for `linux`, the only OS a release builds for.
+
+```sh
+scripts/deadcode-report        # what's new, report-only
+scripts/test-deadcode-report   # the report's own cases
+```
+
+`.deadcode-allow` lists the findings to keep quiet about, one `<package>
+<function>` per line. Rewrite it with `scripts/deadcode-report --list`,
+redirected into the file.
+
 ## Commits and branches
 
 [Conventional Commits](https://www.conventionalcommits.org/), enforced by
