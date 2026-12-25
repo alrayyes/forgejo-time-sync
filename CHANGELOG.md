@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.22](https://github.com/alrayyes/forgejo-time-sync/compare/v1.4.21...v1.4.22) (2026-12-25)
+
+
+### Bug Fixes
+
+* **ci:** keep the go bump test out of the real repo ([#170](https://github.com/alrayyes/forgejo-time-sync/issues/170)) ([05dee52](https://github.com/alrayyes/forgejo-time-sync/commit/05dee52810965ed9839b7fb2c3ee77506ba4fad7)), refs [#169](https://github.com/alrayyes/forgejo-time-sync/issues/169)
+* **deps:** build with go 1.27.5 ([#168](https://github.com/alrayyes/forgejo-time-sync/issues/168)) ([86d1461](https://github.com/alrayyes/forgejo-time-sync/commit/86d14616137cae2c6248837672449593080ed74a))
+
 ## [1.4.21](https://github.com/alrayyes/forgejo-time-sync/compare/v1.4.20...v1.4.21) (2026-12-21)
 
 
