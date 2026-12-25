@@ -8,6 +8,10 @@ updates:
   # Ships in the built binary — a bump here is a change to what ships, so
   # fix:, not chore:.
   - package-ecosystem: gomod
+    # Version updates cover direct dependencies only by default, which
+    # leaves the transitive ones to age until an advisory names them.
+    allow:
+      - dependency-type: all
     directory: /
     schedule:
       interval: weekly
