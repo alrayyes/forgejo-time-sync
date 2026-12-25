@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 # Cases for bump-go.sh. curl and docker are stubs on PATH.
 set -euo pipefail
+
+# A pre-push hook in a linked worktree exports GIT_DIR, which would send every
+# git command below into the real repository.
+# shellcheck disable=SC2046
+for var in $(git rev-parse --local-env-vars); do unset "$var"; done
 script=$(cd "$(dirname "$0")" && pwd)/bump-go.sh
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
@@ -80,6 +85,13 @@ fi
 repo 1.24.3
 if PATH="$tmp/bin:$PATH" "$script" 2>/dev/null; then
 	fail "an unsupported minor passed silently"
+fi
+
+# A hook's GIT_DIR must not reach another repository.
+if [ -z "${BUMP_GO_NESTED:-}" ]; then
+	git init -q "$tmp/decoy"
+	BUMP_GO_NESTED=1 GIT_DIR="$tmp/decoy/.git" "${script%/*}/test-bump-go.sh" >/dev/null
+	[ -z "$(git -C "$tmp/decoy" ls-files)" ] || fail "the test wrote to GIT_DIR's repository"
 fi
 
 echo "bump-go: ok"
