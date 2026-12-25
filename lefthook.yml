@@ -64,6 +64,9 @@ commit-msg:
 pre-push:
   parallel: true
   jobs:
+    - name: bump-go-test
+      run: ./scripts/test-bump-go.sh && shellcheck scripts/bump-go.sh scripts/test-bump-go.sh
+
     # The dead-code report's own cases. The report itself runs in CI only.
     - name: deadcode-report-test
       run: ./scripts/test-deadcode-report
